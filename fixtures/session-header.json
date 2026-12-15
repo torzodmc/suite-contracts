@@ -1,0 +1,26 @@
+{
+  "v": "suite.session/1",
+  "sessionId": "01J8Z6K3V7M2Q9R4T6W8X0Y2Z4",
+  "startedAt": "2026-12-13T12:00:00.000Z",
+  "timeUnit": "ms",
+  "minecraftVersion": "1.21.4",
+  "protocolVersion": 769,
+  "generator": {
+    "name": "packet-journal",
+    "version": "0.1.0"
+  },
+  "direction": "both",
+  "recording": "containers",
+  "connection": {
+    "remote": "127.0.0.1:25565",
+    "local": "127.0.0.1:50231",
+    "username": "AuditBot"
+  },
+  "redaction": {
+    "level": "default",
+    "fields": []
+  },
+  "rotation": {
+    "sequence": 1
+  }
+}

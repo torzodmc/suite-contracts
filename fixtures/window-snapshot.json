@@ -1,0 +1,76 @@
+{
+  "v": "suite.window/1",
+  "sessionId": "01J8Z6K3V7M2Q9R4T6W8X0Y2Z4",
+  "revision": 7,
+  "at": 1280,
+  "windowId": 2,
+  "menuType": "minecraft:generic_9x1",
+  "title": {
+    "text": "Island Vault"
+  },
+  "slotCount": 9,
+  "slots": [
+    {
+      "v": "suite.item/1",
+      "itemId": 1,
+      "itemKey": "minecraft:stone",
+      "count": 5,
+      "components": {
+        "added": [
+          {
+            "type": "minecraft:custom_name",
+            "data": {
+              "text": "Vault Key"
+            }
+          }
+        ],
+        "removed": []
+      }
+    },
+    null,
+    null,
+    null,
+    {
+      "v": "suite.item/1",
+      "itemId": 57,
+      "itemKey": "minecraft:diamond",
+      "count": 2
+    },
+    null,
+    null,
+    null,
+    null
+  ],
+  "cursor": null,
+  "stateId": 17,
+  "actionId": null,
+  "source": "server",
+  "capabilities": {
+    "v": "suite.capabilities/1",
+    "minecraftVersion": "1.21.4",
+    "protocolVersion": 769,
+    "window": {
+      "stateId": true,
+      "changedSlots": true,
+      "cursorItem": true,
+      "legacyActionId": false,
+      "menuRegistry": "registry"
+    },
+    "items": {
+      "shape": "components",
+      "hashedClickSlots": false,
+      "componentHash": "none"
+    },
+    "exactClickPrediction": true,
+    "packets": {
+      "openWindow": "open_window",
+      "closeWindow": "close_window",
+      "content": "window_items",
+      "setSlot": "set_slot",
+      "click": "window_click",
+      "creativeSlot": "set_creative_slot",
+      "transaction": null
+    },
+    "limitations": []
+  }
+}

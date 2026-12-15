@@ -1,0 +1,65 @@
+{
+  "name": "@torzodmc/suite-contracts",
+  "version": "0.1.0",
+  "description": "Canonical suite/1 records, capabilities, validators, and adapter interfaces for Minecraft protocol research tools.",
+  "license": "MIT",
+  "author": "torzodmc",
+  "homepage": "https://github.com/torzodmc/suite-contracts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/torzodmc/suite-contracts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/torzodmc/suite-contracts/issues"
+  },
+  "keywords": [
+    "minecraft",
+    "protocol",
+    "packets",
+    "journal",
+    "inventory",
+    "replay",
+    "research"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schemas/*": "./schemas/*",
+    "./fixtures/*": "./fixtures/*",
+    "./plugin-specs.md": "./plugin-specs.md"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "fixtures",
+    "README.md",
+    "LICENSE",
+    "plugin-specs.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.ts",
+    "check": "npm run build && npm run typecheck && npm test",
+    "acceptance": "npm run acceptance:exact && npm run acceptance:observational",
+    "acceptance:exact": "node acceptance/run.mjs",
+    "acceptance:observational": "node acceptance/run-observational.mjs",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "~5.9.3"
+  }
+}

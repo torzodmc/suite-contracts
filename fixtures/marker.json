@@ -1,0 +1,13 @@
+{
+  "v": "suite.marker/1",
+  "seq": 44,
+  "t": 1285,
+  "wall": "2026-12-13T12:00:01.285Z",
+  "kind": "audit",
+  "label": "resync",
+  "data": {
+    "cause": "window_items",
+    "windowId": 2,
+    "changedSlots": [0, 4]
+  }
+}

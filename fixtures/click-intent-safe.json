@@ -1,0 +1,21 @@
+{
+  "v": "suite.click/1",
+  "sessionId": "01J8Z6K3V7M2Q9R4T6W8X0Y2Z5",
+  "id": "01J8Z7A2B4C6D8E0F2G4H6J8K1",
+  "at": 1310,
+  "windowId": 2,
+  "slot": 0,
+  "mode": 0,
+  "button": 0,
+  "stateId": 18,
+  "prediction": {
+    "kind": "safe",
+    "changedSlots": [],
+    "cursorItem": null,
+    "basis": "none",
+    "warnings": [
+      "HASHED_CLICK_SAFE_MODE: 1.21.5+ click slots are component hashes; no ComponentHasher is configured"
+    ]
+  },
+  "requireSettlement": false
+}

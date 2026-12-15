@@ -1,0 +1,83 @@
+name: live-acceptance
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '30 4 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out contracts
+        uses: actions/checkout@v4
+        with:
+          path: contracts
+      - name: Check out packet-journal
+        uses: actions/checkout@v4
+        with:
+          repository: torzodmc/packet-journal
+          path: repos/packet-journal
+      - name: Check out window-audit
+        uses: actions/checkout@v4
+        with:
+          repository: torzodmc/window-audit
+          path: repos/window-audit
+      - name: Check out packet-mutator
+        uses: actions/checkout@v4
+        with:
+          repository: torzodmc/packet-mutator
+          path: repos/packet-mutator
+      - name: Check out protocol-proxy
+        uses: actions/checkout@v4
+        with:
+          repository: torzodmc/protocol-proxy
+          path: repos/protocol-proxy
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.13.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Download and verify Paper 1.21.4
+        run: |
+          mkdir -p paper/1.21.4
+          curl -fL https://fill-data.papermc.io/v1/objects/5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc/paper-1.21.4-232.jar -o paper/1.21.4/paper.jar
+          echo '5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc  paper/1.21.4/paper.jar' | sha256sum -c -
+      - name: Download and verify Paper 1.21.11
+        run: |
+          mkdir -p paper/1.21.11
+          curl -fL https://fill-data.papermc.io/v1/objects/2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1/paper-1.21.11-133.jar -o paper/1.21.11/paper.jar
+          echo '2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1  paper/1.21.11/paper.jar' | sha256sum -c -
+      - name: Install dependencies
+        run: |
+          npm --prefix repos/packet-journal ci
+          npm --prefix repos/packet-mutator ci
+          npm --prefix repos/protocol-proxy ci
+          pnpm --dir repos/window-audit install --frozen-lockfile
+          pnpm --dir contracts install --frozen-lockfile
+      - name: Build all four layers and contracts
+        run: |
+          npm --prefix repos/packet-mutator run build
+          npm --prefix repos/protocol-proxy run build
+          pnpm --dir repos/window-audit -r run build
+          npm --prefix contracts run build
+      - name: Run exact and observational acceptance
+        run: npm --prefix contracts run acceptance
+      - name: Upload acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: suite-live-acceptance-${{ github.run_id }}
+          path: contracts/acceptance/artifacts/
+          retention-days: 14

@@ -1,0 +1,40 @@
+{
+  "v": "suite.click/1",
+  "sessionId": "01J8Z6K3V7M2Q9R4T6W8X0Y2Z4",
+  "id": "01J8Z7A2B4C6D8E0F2G4H6J8K0",
+  "at": 1300,
+  "windowId": 2,
+  "slot": 0,
+  "mode": 0,
+  "button": 0,
+  "stateId": 17,
+  "prediction": {
+    "kind": "exact",
+    "changedSlots": [
+      {
+        "slot": 0,
+        "item": null
+      }
+    ],
+    "cursorItem": {
+      "v": "suite.item/1",
+      "itemId": 1,
+      "itemKey": "minecraft:stone",
+      "count": 5,
+      "components": {
+        "added": [
+          {
+            "type": "minecraft:custom_name",
+            "data": {
+              "text": "Vault Key"
+            }
+          }
+        ],
+        "removed": []
+      }
+    },
+    "basis": "simulated",
+    "warnings": []
+  },
+  "requireSettlement": true
+}

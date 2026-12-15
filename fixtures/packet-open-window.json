@@ -1,0 +1,21 @@
+{
+  "v": "suite.packet/1",
+  "seq": 41,
+  "t": 1250.5,
+  "wall": "2026-12-13T12:00:01.250Z",
+  "dir": "s2c",
+  "state": "play",
+  "name": "open_window",
+  "id": 50,
+  "payload": {
+    "windowId": 2,
+    "inventoryType": 2,
+    "windowTitle": {
+      "text": "Island Vault"
+    }
+  },
+  "bytes": 84,
+  "stream": "observed",
+  "origin": "server",
+  "replayable": false
+}

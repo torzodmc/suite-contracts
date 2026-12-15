@@ -1,0 +1,28 @@
+{
+  "v": "suite.capabilities/1",
+  "minecraftVersion": "1.21.4",
+  "protocolVersion": 769,
+  "window": {
+    "stateId": true,
+    "changedSlots": true,
+    "cursorItem": true,
+    "legacyActionId": false,
+    "menuRegistry": "registry"
+  },
+  "items": {
+    "shape": "components",
+    "hashedClickSlots": false,
+    "componentHash": "none"
+  },
+  "exactClickPrediction": true,
+  "packets": {
+    "openWindow": "open_window",
+    "closeWindow": "close_window",
+    "content": "window_items",
+    "setSlot": "set_slot",
+    "click": "window_click",
+    "creativeSlot": "set_creative_slot",
+    "transaction": null
+  },
+  "limitations": []
+}

@@ -1,0 +1,30 @@
+{
+  "v": "suite.capabilities/1",
+  "minecraftVersion": "1.21.5",
+  "protocolVersion": 770,
+  "window": {
+    "stateId": true,
+    "changedSlots": true,
+    "cursorItem": true,
+    "legacyActionId": false,
+    "menuRegistry": "registry"
+  },
+  "items": {
+    "shape": "components",
+    "hashedClickSlots": true,
+    "componentHash": "none"
+  },
+  "exactClickPrediction": false,
+  "packets": {
+    "openWindow": "open_window",
+    "closeWindow": "close_window",
+    "content": "window_items",
+    "setSlot": "set_slot",
+    "click": "window_click",
+    "creativeSlot": "set_creative_slot",
+    "transaction": null
+  },
+  "limitations": [
+    "1.21.5+ click slots are HashedSlot values; no CRC32C component hasher is implemented"
+  ]
+}

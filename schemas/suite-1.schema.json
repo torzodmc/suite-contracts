@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://island-vault.dev/schemas/suite-1.schema.json",
+  "title": "Suite contract record (suite/1)",
+  "description": "One canonical record from a suite/1 journal or pipeline stage.",
+  "oneOf": [
+    { "$ref": "#/$defs/sessionHeader" },
+    { "$ref": "#/$defs/packetRecord" },
+    { "$ref": "#/$defs/windowSnapshot" },
+    { "$ref": "#/$defs/clickIntent" },
+    { "$ref": "#/$defs/canonicalItem" },
+    { "$ref": "#/$defs/capabilityProfile" },
+    { "$ref": "#/$defs/markerRecord" },
+    { "$ref": "#/$defs/footerRecord" }
+  ],
+  "$defs": {
+    "jsonValue": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "boolean" },
+        { "type": "number" },
+        { "type": "string" },
+        { "type": "array", "items": { "$ref": "#/$defs/jsonValue" } },
+        {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/jsonValue" }
+        }
+      ]
+    },
+    "direction": { "enum": ["c2s", "s2c"] },
+    "protocolState": {
+      "enum": ["handshake", "status", "login", "configuration", "play"]
+    },
+    "packetStream": { "enum": ["observed", "effective", "synthetic"] },
+    "packetOrigin": {
+      "enum": ["client", "server", "rule", "mutator", "replay", "synthetic"]
+    },
+    "sessionHeader": {
+      "type": "object",
+      "required": [
+        "v",
+        "sessionId",
+        "startedAt",
+        "timeUnit",
+        "minecraftVersion",
+        "protocolVersion",
+        "generator",
+        "direction",
+        "recording"
+      ],
+      "properties": {
+        "v": { "const": "suite.session/1" },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "timeUnit": { "const": "ms" },
+        "minecraftVersion": { "type": "string", "minLength": 1 },
+        "protocolVersion": {
+          "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }]
+        },
+        "generator": {
+          "type": "object",
+          "required": ["name", "version"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 }
+          }
+        },
+        "direction": { "enum": ["both", "c2s", "s2c"] },
+        "recording": { "enum": ["all", "containers", "custom"] },
+        "connection": {
+          "type": "object",
+          "properties": {
+            "remote": { "type": "string" },
+            "local": { "type": "string" },
+            "username": { "type": "string" }
+          }
+        },
+        "redaction": {
+          "type": "object",
+          "required": ["level", "fields"],
+          "properties": {
+            "level": { "enum": ["none", "default", "strict"] },
+            "fields": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "rotation": {
+          "type": "object",
+          "required": ["sequence"],
+          "properties": {
+            "sequence": { "type": "integer", "minimum": 0 },
+            "previousFile": { "type": "string" }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "componentEntry": {
+      "type": "object",
+      "required": ["type"],
+      "anyOf": [{ "required": ["data"] }, { "required": ["hash"] }],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "data": { "$ref": "#/$defs/jsonValue" },
+        "hash": { "type": "string", "pattern": "^[0-9a-f]{8}$" }
+      }
+    },
+    "canonicalItem": {
+      "type": "object",
+      "required": ["v", "itemId", "count"],
+      "properties": {
+        "v": { "const": "suite.item/1" },
+        "itemId": { "type": "integer", "minimum": 0 },
+        "itemKey": { "type": "string", "minLength": 1 },
+        "count": { "type": "integer", "minimum": 1 },
+        "components": {
+          "type": "object",
+          "properties": {
+            "added": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/componentEntry" }
+            },
+            "removed": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "nbt": { "$ref": "#/$defs/jsonValue" }
+      },
+      "not": {
+        "required": ["components", "nbt"]
+      }
+    },
+    "capabilityProfile": {
+      "type": "object",
+      "required": [
+        "v",
+        "minecraftVersion",
+        "protocolVersion",
+        "window",
+        "items",
+        "exactClickPrediction",
+        "packets",
+        "limitations"
+      ],
+      "properties": {
+        "v": { "const": "suite.capabilities/1" },
+        "minecraftVersion": { "type": "string", "minLength": 1 },
+        "protocolVersion": { "type": "integer", "minimum": 0 },
+        "window": {
+          "type": "object",
+          "required": [
+            "stateId",
+            "changedSlots",
+            "cursorItem",
+            "legacyActionId",
+            "menuRegistry"
+          ],
+          "properties": {
+            "stateId": { "type": "boolean" },
+            "changedSlots": { "type": "boolean" },
+            "cursorItem": { "type": "boolean" },
+            "legacyActionId": { "type": "boolean" },
+            "menuRegistry": { "enum": ["none", "numeric", "registry"] }
+          }
+        },
+        "items": {
+          "type": "object",
+          "required": ["shape", "hashedClickSlots", "componentHash"],
+          "properties": {
+            "shape": { "enum": ["nbt", "components"] },
+            "hashedClickSlots": { "type": "boolean" },
+            "componentHash": { "enum": ["none", "crc32c"] }
+          }
+        },
+        "exactClickPrediction": { "type": "boolean" },
+        "packets": {
+          "type": "object",
+          "required": ["openWindow", "closeWindow", "content", "setSlot", "click"],
+          "properties": {
+            "openWindow": { "type": "string" },
+            "closeWindow": { "type": "string" },
+            "content": { "type": "string" },
+            "setSlot": { "type": "string" },
+            "click": { "type": "string" },
+            "creativeSlot": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }]
+            },
+            "transaction": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }]
+            }
+          }
+        },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "packetRecord": {
+      "type": "object",
+      "required": [
+        "v",
+        "seq",
+        "t",
+        "dir",
+        "state",
+        "name",
+        "payload",
+        "stream",
+        "origin",
+        "replayable"
+      ],
+      "properties": {
+        "v": { "const": "suite.packet/1" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "t": { "type": "number", "minimum": 0 },
+        "wall": { "type": "string", "format": "date-time" },
+        "dir": { "$ref": "#/$defs/direction" },
+        "state": { "$ref": "#/$defs/protocolState" },
+        "name": { "type": "string", "minLength": 1 },
+        "id": { "type": "integer", "minimum": 0 },
+        "payload": { "$ref": "#/$defs/jsonValue" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "stream": { "$ref": "#/$defs/packetStream" },
+        "origin": { "$ref": "#/$defs/packetOrigin" },
+        "sourceSeq": { "type": "integer", "minimum": 0 },
+        "raw": { "type": "string", "contentEncoding": "base64" },
+        "rawComplete": { "type": "boolean" },
+        "replayable": { "type": "boolean" },
+        "truncated": { "type": "boolean" },
+        "redacted": { "type": "array", "items": { "type": "string" } },
+        "annotations": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/jsonValue" }
+        }
+      }
+    },
+    "windowSnapshot": {
+      "type": "object",
+      "required": [
+        "v",
+        "sessionId",
+        "revision",
+        "at",
+        "windowId",
+        "menuType",
+        "title",
+        "slotCount",
+        "slots",
+        "cursor",
+        "stateId",
+        "actionId",
+        "source",
+        "capabilities"
+      ],
+      "properties": {
+        "v": { "const": "suite.window/1" },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "revision": { "type": "integer", "minimum": 0 },
+        "at": { "type": "number", "minimum": 0 },
+        "windowId": { "type": "integer", "minimum": 0 },
+        "menuType": { "type": "string", "minLength": 1 },
+        "title": { "$ref": "#/$defs/jsonValue" },
+        "slotCount": { "type": "integer", "minimum": 0 },
+        "slots": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              { "$ref": "#/$defs/canonicalItem" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "cursor": {
+          "anyOf": [{ "$ref": "#/$defs/canonicalItem" }, { "type": "null" }]
+        },
+        "stateId": {
+          "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }]
+        },
+        "actionId": {
+          "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }]
+        },
+        "source": { "enum": ["server", "predicted", "resynced"] },
+        "capabilities": { "$ref": "#/$defs/capabilityProfile" }
+      }
+    },
+    "clickIntent": {
+      "type": "object",
+      "required": [
+        "v",
+        "sessionId",
+        "id",
+        "at",
+        "windowId",
+        "slot",
+        "mode",
+        "button",
+        "prediction",
+        "requireSettlement"
+      ],
+      "properties": {
+        "v": { "const": "suite.click/1" },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "id": { "type": "string", "minLength": 1 },
+        "at": { "type": "number", "minimum": 0 },
+        "windowId": { "type": "integer", "minimum": 0 },
+        "slot": { "type": "integer" },
+        "mode": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "button": { "type": "integer", "minimum": 0 },
+        "stateId": { "type": "integer", "minimum": 0 },
+        "actionId": { "type": "integer", "minimum": 0 },
+        "prediction": {
+          "type": "object",
+          "required": ["kind", "changedSlots", "cursorItem", "basis", "warnings"],
+          "properties": {
+            "kind": { "enum": ["exact", "safe", "none"] },
+            "changedSlots": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["slot", "item"],
+                "properties": {
+                  "slot": { "type": "integer", "minimum": 0 },
+                  "item": {
+                    "anyOf": [
+                      { "$ref": "#/$defs/canonicalItem" },
+                      { "type": "null" }
+                    ]
+                  }
+                }
+              }
+            },
+            "cursorItem": {
+              "anyOf": [
+                { "$ref": "#/$defs/canonicalItem" },
+                { "type": "null" }
+              ]
+            },
+            "basis": { "enum": ["simulated", "client-echo", "hashed", "none"] },
+            "warnings": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "requireSettlement": { "type": "boolean" }
+      }
+    },
+    "markerRecord": {
+      "type": "object",
+      "required": ["v", "seq", "t", "kind", "label", "data"],
+      "properties": {
+        "v": { "const": "suite.marker/1" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "t": { "type": "number", "minimum": 0 },
+        "wall": { "type": "string", "format": "date-time" },
+        "kind": {
+          "enum": [
+            "marker",
+            "session",
+            "audit",
+            "mutation",
+            "annotation",
+            "drop",
+            "error",
+            "metrics"
+          ]
+        },
+        "label": { "type": "string", "minLength": 1 },
+        "data": { "$ref": "#/$defs/jsonValue" }
+      }
+    },
+    "footerRecord": {
+      "type": "object",
+      "required": ["v", "endedAt", "reason", "counts"],
+      "properties": {
+        "v": { "const": "suite.footer/1" },
+        "endedAt": { "type": "string", "format": "date-time" },
+        "reason": { "type": "string", "minLength": 1 },
+        "counts": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}
