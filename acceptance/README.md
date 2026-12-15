@@ -73,6 +73,12 @@ Paper jars, and run `npm --prefix contracts run acceptance`. The four public
 repositories retain their standalone CI; this workspace-level command is the
 cross-repository gate. A green unit-test run is not a substitute for it.
 
+The implemented workflow is [`.github/workflows/live-acceptance.yml`](../.github/workflows/live-acceptance.yml).
+It checks out all four layers, verifies pinned jars, runs both lanes on every
+`main` push and weekly, and uploads evidence for 14 days. Run `49526237577`
+completed successfully; run `49534510892` verifies the same gate with
+`actions/setup-java@v5`.
+
 ## Evidence
 
 Each invocation creates a timestamped directory under `acceptance/artifacts/`:
