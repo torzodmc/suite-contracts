@@ -65,7 +65,8 @@ npm install @torzodmc/suite-contracts
 ```
 
 For a GitHub checkout, use `pnpm install && npm run build`. `npm pack` includes
-only `dist/`, schemas, fixtures, the README, license, and the normative spec.
+only `dist/`, schemas, fixtures, the README, license, and the normative spec. See
+[`RELEASE.md`](RELEASE.md) for the release and cross-package install evidence.
 
 ## CI
 
